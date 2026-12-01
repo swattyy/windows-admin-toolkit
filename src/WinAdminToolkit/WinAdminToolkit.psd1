@@ -11,6 +11,7 @@
     FunctionsToExport    = @(
         'Export-EndpointHealthReport'
         'Get-EndpointHealth'
+        'Get-LocalAdminAudit'
         'Set-RdpHardening'
         'Test-RdpExposure'
     )

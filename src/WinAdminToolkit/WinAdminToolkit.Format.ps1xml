@@ -68,5 +68,33 @@
         </TableRowEntries>
       </TableControl>
     </View>
+    <View>
+      <Name>WinAdminToolkit.LocalAdminMember</Name>
+      <ViewSelectedBy>
+        <TypeName>WinAdminToolkit.LocalAdminMember</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>ComputerName</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Member</Label></TableColumnHeader>
+          <TableColumnHeader><Label>ObjectClass</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Source</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Status</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Method</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>ComputerName</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Member</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>ObjectClass</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>PrincipalSource</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Status</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Method</PropertyName></TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
   </ViewDefinitions>
 </Configuration>
