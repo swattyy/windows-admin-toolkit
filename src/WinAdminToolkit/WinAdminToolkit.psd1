@@ -11,6 +11,7 @@
     FunctionsToExport    = @(
         'Export-EndpointHealthReport'
         'Get-EndpointHealth'
+        'Test-RdpExposure'
     )
     CmdletsToExport      = @()
     VariablesToExport    = @()

@@ -36,5 +36,37 @@
         </TableRowEntries>
       </TableControl>
     </View>
+    <View>
+      <Name>WinAdminToolkit.RdpExposure</Name>
+      <ViewSelectedBy>
+        <TypeName>WinAdminToolkit.RdpExposure</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>ComputerName</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Risk</Label></TableColumnHeader>
+          <TableColumnHeader><Label>RdpEnabled</Label></TableColumnHeader>
+          <TableColumnHeader><Label>NlaRequired</Label></TableColumnHeader>
+          <TableColumnHeader><Label>FirewallAllows</Label></TableColumnHeader>
+          <TableColumnHeader><Label>RemoteAddress</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Port</Label><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>Listening</Label></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>ComputerName</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Risk</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>RdpEnabled</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>NlaRequired</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>FirewallAllowsRdp</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>FirewallRemoteAddress</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Port</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Listening</PropertyName></TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
   </ViewDefinitions>
 </Configuration>
