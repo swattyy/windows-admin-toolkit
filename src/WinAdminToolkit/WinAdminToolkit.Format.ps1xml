@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default table views. Every property is still available with Select-Object * or Format-List *. -->
+<Configuration>
+  <ViewDefinitions>
+    <View>
+      <Name>WinAdminToolkit.EndpointHealth</Name>
+      <ViewSelectedBy>
+        <TypeName>WinAdminToolkit.EndpointHealth</TypeName>
+      </ViewSelectedBy>
+      <TableControl>
+        <TableHeaders>
+          <TableColumnHeader><Label>ComputerName</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Status</Label></TableColumnHeader>
+          <TableColumnHeader><Label>BitLocker</Label></TableColumnHeader>
+          <TableColumnHeader><Label>Free%</Label><Alignment>Right</Alignment></TableColumnHeader>
+          <TableColumnHeader><Label>DiskHealth</Label></TableColumnHeader>
+          <TableColumnHeader><Label>LastUpdate</Label></TableColumnHeader>
+          <TableColumnHeader><Label>RebootPending</Label></TableColumnHeader>
+          <TableColumnHeader><Label>UptimeDays</Label><Alignment>Right</Alignment></TableColumnHeader>
+        </TableHeaders>
+        <TableRowEntries>
+          <TableRowEntry>
+            <TableColumnItems>
+              <TableColumnItem><PropertyName>ComputerName</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>Status</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>BitLockerProtection</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>SystemDriveFreePercent</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>DiskHealth</PropertyName></TableColumnItem>
+              <TableColumnItem>
+                <ScriptBlock>if ($_.LastUpdateInstalled) { ([datetime]$_.LastUpdateInstalled).ToString('yyyy-MM-dd') }</ScriptBlock>
+              </TableColumnItem>
+              <TableColumnItem><PropertyName>PendingReboot</PropertyName></TableColumnItem>
+              <TableColumnItem><PropertyName>UptimeDays</PropertyName></TableColumnItem>
+            </TableColumnItems>
+          </TableRowEntry>
+        </TableRowEntries>
+      </TableControl>
+    </View>
+  </ViewDefinitions>
+</Configuration>

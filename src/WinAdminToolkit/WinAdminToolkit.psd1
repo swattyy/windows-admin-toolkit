@@ -7,7 +7,11 @@
     Description          = 'Read-only Windows endpoint auditing: health checks (BitLocker, disk, patch age, pending reboot), RDP exposure, and local Administrators membership, with an opt-in RDP hardening command.'
     PowerShellVersion    = '5.1'
     CompatiblePSEditions = @('Desktop', 'Core')
-    FunctionsToExport    = @()
+    FormatsToProcess     = @('WinAdminToolkit.Format.ps1xml')
+    FunctionsToExport    = @(
+        'Export-EndpointHealthReport'
+        'Get-EndpointHealth'
+    )
     CmdletsToExport      = @()
     VariablesToExport    = @()
     AliasesToExport      = @()
