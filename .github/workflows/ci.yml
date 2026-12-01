@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-powershell:
+    name: Windows PowerShell 5.1
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Show versions
+        shell: powershell
+        run: |
+          $PSVersionTable | Format-Table -AutoSize
+          Get-Module -ListAvailable Pester, PSScriptAnalyzer | Select-Object Name, Version, ModuleBase | Format-Table -AutoSize
+
+      - name: Analyze and test
+        shell: powershell
+        run: ./build.ps1 -Bootstrap
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-windows-powershell
+          path: out/
+          if-no-files-found: ignore
+
+  pwsh:
+    name: PowerShell 7
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Show versions
+        shell: pwsh
+        run: |
+          $PSVersionTable | Format-Table -AutoSize
+          Get-Module -ListAvailable Pester, PSScriptAnalyzer | Select-Object Name, Version, ModuleBase | Format-Table -AutoSize
+
+      - name: Analyze and test
+        shell: pwsh
+        run: ./build.ps1 -Bootstrap
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-pwsh
+          path: out/
+          if-no-files-found: ignore
