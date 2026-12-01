@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Windows 11 unattended setup TEMPLATE (x64, UEFI). See docs/imaging.md.
+
+  This file is intentionally incomplete and safe to keep in source control:
+    * No product key. The edition is selected by image name below; activation is handled
+      after deployment (KMS, MAK, or subscription activation).
+    * No disk configuration. Setup stops at the disk selection screen, so nothing is
+      partitioned or erased without a person choosing the target disk. A commented example
+      UEFI layout is at the end of the windowsPE pass; enabling it ERASES DISK 0.
+    * Every value that must be changed starts with PLACEHOLDER_. Copy this file to
+      imaging/autounattend.xml (.gitignore excludes any *unattend*.xml except this template),
+      replace the placeholders, and validate it in Windows System Image Manager before use.
+
+  Never commit a filled-in copy. With <PlainText>true</PlainText> below, the administrator
+  password is stored in clear text. WSIM's Tools > Hide Sensitive Data rewrites it with
+  PlainText false, but that is Base64 encoding, not encryption: anyone with the file can read
+  it. Setup also caches the answer file under %WINDIR%\Panther. Rotate the local administrator
+  password after deployment (Windows LAPS) and disable the account if it is not needed.
+-->
+<unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+
+  <!-- Pass 1: Windows PE. Language for Setup, EULA, edition selection. -->
+  <settings pass="windowsPE">
+    <component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <SetupUILanguage>
+        <UILanguage>en-US</UILanguage>
+      </SetupUILanguage>
+      <InputLocale>en-US</InputLocale>
+      <SystemLocale>en-US</SystemLocale>
+      <UILanguage>en-US</UILanguage>
+      <UserLocale>en-US</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <UserData>
+        <AcceptEula>true</AcceptEula>
+        <FullName>PLACEHOLDER_OWNER_NAME</FullName>
+        <Organization>PLACEHOLDER_ORGANIZATION</Organization>
+      </UserData>
+      <ImageInstall>
+        <OSImage>
+          <InstallFrom>
+            <MetaData wcm:action="add">
+              <!-- Must match an image name in install.wim: dism /Get-WimInfo /WimFile:D:\sources\install.wim -->
+              <Key>/IMAGE/NAME</Key>
+              <Value>Windows 11 Pro</Value>
+            </MetaData>
+          </InstallFrom>
+          <!-- No InstallTo element: Setup asks which disk and partition to use. -->
+        </OSImage>
+      </ImageInstall>
+      <DynamicUpdate>
+        <Enable>true</Enable>
+        <WillShowUI>OnError</WillShowUI>
+      </DynamicUpdate>
+
+      <!--
+        Example UEFI/GPT layout. Uncomment ONLY for a dedicated imaging workflow where wiping
+        disk 0 is the intent. Then add to OSImage above:
+          <InstallTo><DiskID>0</DiskID><PartitionID>3</PartitionID></InstallTo>
+
+      <DiskConfiguration>
+        <Disk wcm:action="add">
+          <DiskID>0</DiskID>
+          <WillWipeDisk>true</WillWipeDisk>
+          <CreatePartitions>
+            <CreatePartition wcm:action="add"><Order>1</Order><Type>EFI</Type><Size>260</Size></CreatePartition>
+            <CreatePartition wcm:action="add"><Order>2</Order><Type>MSR</Type><Size>16</Size></CreatePartition>
+            <CreatePartition wcm:action="add"><Order>3</Order><Type>Primary</Type><Extend>true</Extend></CreatePartition>
+          </CreatePartitions>
+          <ModifyPartitions>
+            <ModifyPartition wcm:action="add"><Order>1</Order><PartitionID>1</PartitionID><Format>FAT32</Format><Label>System</Label></ModifyPartition>
+            <ModifyPartition wcm:action="add"><Order>2</Order><PartitionID>2</PartitionID></ModifyPartition>
+            <ModifyPartition wcm:action="add"><Order>3</Order><PartitionID>3</PartitionID><Format>NTFS</Format><Label>Windows</Label><Letter>C</Letter></ModifyPartition>
+          </ModifyPartitions>
+        </Disk>
+      </DiskConfiguration>
+      -->
+    </component>
+  </settings>
+
+  <!-- Pass 4: specialize. Computer name, time zone, and secure RDP defaults. -->
+  <settings pass="specialize">
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <!-- '*' generates a random name. Replace with your naming standard or set it at join time. -->
+      <ComputerName>*</ComputerName>
+      <!-- Windows time zone ID, for example "Eastern Standard Time". List them with: tzutil /l -->
+      <TimeZone>PLACEHOLDER_TIME_ZONE_ID</TimeZone>
+    </component>
+    <component name="Microsoft-Windows-TerminalServices-LocalSessionManager" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <!-- RDP stays off until a device actually needs it (Test-RdpExposure reports Risk None). -->
+      <fDenyTSConnections>true</fDenyTSConnections>
+    </component>
+    <component name="Microsoft-Windows-TerminalServices-RDP-WinStationExtensions" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <!-- If RDP is enabled later, Network Level Authentication is already required. -->
+      <UserAuthentication>1</UserAuthentication>
+    </component>
+  </settings>
+
+  <!-- Pass 7: oobeSystem. Regional settings, OOBE screens, and one local administrator. -->
+  <settings pass="oobeSystem">
+    <component name="Microsoft-Windows-International-Core" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <InputLocale>en-US</InputLocale>
+      <SystemLocale>en-US</SystemLocale>
+      <UILanguage>en-US</UILanguage>
+      <UserLocale>en-US</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <OOBE>
+        <HideEULAPage>true</HideEULAPage>
+        <HideOEMRegistrationScreen>true</HideOEMRegistrationScreen>
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+        <!-- 3 = do not send optional diagnostic data and skip the privacy settings page -->
+        <ProtectYourPC>3</ProtectYourPC>
+      </OOBE>
+      <UserAccounts>
+        <LocalAccounts>
+          <LocalAccount wcm:action="add">
+            <Name>PLACEHOLDER_ADMIN_USERNAME</Name>
+            <DisplayName>PLACEHOLDER_ADMIN_DISPLAY_NAME</DisplayName>
+            <Group>Administrators</Group>
+            <Password>
+              <Value>PLACEHOLDER_ADMIN_PASSWORD</Value>
+              <PlainText>true</PlainText>
+            </Password>
+          </LocalAccount>
+        </LocalAccounts>
+      </UserAccounts>
+      <!--
+        Optional first-logon step, for example a post-install script copied to the image:
+      <FirstLogonCommands>
+        <SynchronousCommand wcm:action="add">
+          <Order>1</Order>
+          <Description>Post-install configuration</Description>
+          <CommandLine>powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Setup\PLACEHOLDER_POST_INSTALL.ps1</CommandLine>
+        </SynchronousCommand>
+      </FirstLogonCommands>
+      -->
+    </component>
+  </settings>
+</unattend>

@@ -9,6 +9,13 @@ testResults.xml
 EndpointHealth-*.csv
 EndpointHealth-*.html
 
+# Filled-in answer files hold a password and must never be committed. These patterns match at
+# any depth (autounattend.xml, Autounattend.xml, unattend.xml, lab-autounattend.xml, ...);
+# only the template is tracked.
+*[Uu]nattend*.xml
+*.local.xml
+!/imaging/autounattend.template.xml
+
 # Editor and OS clutter
 .vscode/
 .idea/
